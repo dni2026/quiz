@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 기초 형성평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 교실 게임 — 또렷하고 경쾌하게, 설명은 짧게
+   IDEA: 지하철 노선도 — 네 관문이 역이고, 풀어 갈수록 노선을 따라 나아감
+   PICTURE: 노선도 진행 표시 아래, 끌어다 놓는 문제 판 자체가 화면의 주인공
+   COLOUR/TYPE: 흰 바탕(밤 #0e1116), 노선 색 파랑·빨강·노랑·초록 / Figtree 800 + Noto Sans KR
+   LAYOUT: 제목 → 노선도 → 현재 관문 → 결과표, 600px 아래는 한 줄로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6472,#9aa4b2);--card:light-dark(#f3f5f8,#171b22);--line:light-dark(#cfd6e0,#2c333e);--blue:#0a5cff;--red:#e6261f;--amber:#ffb400;--green:#00a05a;--ok:light-dark(#0a7d4a,#3ccf8e);--bad:light-dark(#d01e17,#ff6b63);--c:var(--blue)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Figtree','Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.top{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;max-width:1040px;margin:0 auto}
+.eyebrow{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:900;margin:6px 0 8px;text-wrap:balance}
+.intro{margin:0 0 28px;color:var(--mute);max-width:62ch}
+.metro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.metro::before{content:"";position:absolute;top:13px;left:12.5%;right:12.5%;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--red) 33.3% 66.6%,var(--amber) 66.6%)}
+.st{position:relative;text-align:center;padding:44px 4px 0;font-size:14px}
+.dot{position:absolute;top:0;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--bg);border:7px solid var(--c);display:grid;place-items:center}
+.st.done .dot{background:var(--c);border-width:0}
+.st.now .dot{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 10%,transparent)}}
+.st b{display:block;font-weight:700;line-height:1.3}.st span{color:var(--mute);font-size:13px}
+main{padding:28px max(5vw,16px) 64px;max-width:1040px;margin:0 auto}
+.panel{border-top:8px solid var(--c);padding-top:22px}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px}
+.ox{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:20px;align-items:center}
+.zone{height:200px;border-radius:20px;border:3px dashed var(--line);background:var(--card);color:var(--ink);display:grid;place-content:center;gap:2px;cursor:pointer;font-size:15px;font-weight:700}
+.zone b{font:800 76px/1 Figtree,sans-serif}.zone.o b{color:var(--blue)}.zone.x b{color:var(--red)}
+.zone.o.over,.zone.o:hover{border:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.zone.x.over,.zone.x:hover{border:3px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.zone:disabled{opacity:.4;cursor:default}
+.count{margin:0 0 10px;font-weight:800;font-family:Figtree,sans-serif;color:var(--mute)}
+.card{width:100%;min-height:230px;border-radius:20px;background:var(--card);border:2px solid var(--line);padding:24px 26px;display:flex;flex-direction:column;gap:12px;text-align:left;color:inherit;box-shadow:0 10px 0 -2px color-mix(in srgb,var(--c) 40%,transparent);cursor:grab;touch-action:none;user-select:none}
+.card p{margin:0;font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.45}
+.card small{color:var(--mute);font-size:14px;margin-top:auto}
+.card.locked{cursor:default}
+.card .v{font-size:18px;font-weight:900}.card.ok{border-color:var(--ok)}.card.ok .v{color:var(--ok)}.card.bad{border-color:var(--bad)}.card.bad .v{color:var(--bad)}
+.card .why{font-size:16px;font-weight:400;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-size:16px;font-weight:700;line-height:1.3;cursor:grab;touch-action:none;user-select:none;text-align:left}
+.chip.sel{outline:3px solid var(--c);outline-offset:2px}
+.chip.lift{opacity:.3}
+.chip.locked{cursor:default}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip .to{font-size:13px;font-weight:400}
+.ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:0 16px 32px rgba(0,0,0,.25)}
+.picking [data-drop]{cursor:copy}
+.tray{display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-radius:16px;background:var(--card);border:2px dashed var(--line);min-height:80px;margin:18px 0}
+.tray.over{border-color:var(--c)}
+.tray{position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+body.dragging{user-select:none;-webkit-user-select:none}
+.ph{color:var(--mute);font-size:14px;align-self:center}
+.defs{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--card)}
+.slot{min-height:56px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:4px;background:var(--bg)}
+.slot.over,.bin.over{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.row.ok .slot{border:2px solid var(--ok)}.row.bad .slot{border:2px solid var(--bad)}
+.def{font-size:16px}.def em{display:block;font-style:normal;color:var(--bad);font-weight:700;font-size:14px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bin{border-radius:16px;background:var(--card);border:2px dashed var(--line);padding:14px;min-height:180px;display:flex;flex-direction:column;gap:6px}
+.bin h3{margin:0;font-size:19px}.bin p{margin:0 0 6px;color:var(--mute);font-size:14px}
+.bin .in{display:flex;flex-wrap:wrap;gap:8px}
+.act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}.act span{color:var(--mute);font-size:15px}
+.go{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;cursor:pointer}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.go.ghostbtn{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.send{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);margin:0 0 24px}
+.send span{color:var(--mute);font-size:15px}.send.ok{border-color:var(--ok)}.send.ok b{color:var(--ok)}.send.bad{border-color:var(--bad)}.send.bad b{color:var(--bad)}.send .go{min-height:44px}
+input.sid{width:150px}input.nm{width:200px}input:user-invalid{border-color:var(--bad)}
+details{margin-top:18px;background:var(--card);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details ul{margin:10px 0 0;padding-left:20px}details li{margin:4px 0}
+.start{display:grid;gap:22px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.plan li{background:var(--card);border-radius:14px;padding:14px 16px;border-left:8px solid var(--c)}
+.plan b{display:block}.plan span{color:var(--mute);font-size:14px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input{font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(340px,100%)}
+.form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.score b{font:800 clamp(56px,10vw,96px)/1 Figtree,sans-serif}.score span{font-size:22px;font-weight:700;color:var(--mute)}
+.who{color:var(--mute);margin:0 0 22px}
+.bars{display:grid;gap:10px;margin-bottom:28px}
+.bar{display:grid;grid-template-columns:140px minmax(0,1fr) 56px;gap:12px;align-items:center}
+.track{height:14px;background:var(--card);border-radius:7px;overflow:hidden}.fill{height:100%;background:var(--c);border-radius:7px}
+.bar .n{text-align:right;font-weight:800;font-family:Figtree,sans-serif;white-space:nowrap}
+h3.sub{font-size:19px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:700}
+th{white-space:nowrap}td.bad,td.ok{white-space:nowrap}td.bad{color:var(--bad);font-weight:700}td.ok{color:var(--ok);font-weight:700}
+@media(prefers-reduced-motion:reduce){.st.now .dot{animation:none}}
+@media(max-width:600px){
+ .ox{grid-template-columns:1fr 1fr;gap:12px}.deck{grid-column:1/-1;order:-1}.zone{height:110px}.zone b{font-size:52px}
+ .row{grid-template-columns:1fr}.def{order:-1}
+ .bar{grid-template-columns:96px minmax(0,1fr) 48px}.st b{font-size:13px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}
+}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.snips{display:grid;gap:14px}
+.snip{background:var(--card);border-radius:16px;padding:14px 16px}
+.snip h3{margin:0 0 8px;font-size:17px}
+pre.code{margin:0;font:15px/2.15 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.code .slot.cs{display:inline-flex;vertical-align:middle;min-width:92px;min-height:40px;margin:1px 0;padding:2px}
+.code .chip{min-height:34px;padding:2px 10px;font-size:15px}
+.code .ph{font-family:'Figtree',sans-serif;font-weight:800}
+.fix{color:var(--bad);font-weight:700;font-size:14px;margin-left:6px}
+.def pre.code{line-height:1.6;font-size:14px;padding:8px 12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">2학년 데이터 과학 · 2차 형성평가</p>
+  <h1>데이터 분석을 위한 파이썬</h1>
+  <p class="intro">입출력, 연산자, 리스트, 조건문과 반복문을 네 개의 관문으로 확인합니다. 카드를 끌어다 놓거나, 카드를 누른 뒤 놓을 곳을 눌러도 됩니다.</p>
+  <ol class="metro" id="metro"></ol>
+</header>
+<main id="app"></main>
+<script src="../assets/collector.js"></script>
+<script>
+{
+const QUIZ='2차 데이터 분석을 위한 파이썬';
+const OX=[
+ {q:'input()으로 입력받은 값은 숫자를 입력해도 문자열(str)이다.',a:'O',why:'input()은 항상 문자열을 돌려줍니다. 계산하려면 int()로 바꿔야 합니다.'},
+ {q:'7 / 2의 결과는 정수 3이다.',a:'X',why:'/는 실수 나눗셈이라 3.5(float)가 나옵니다. 몫 3을 구하려면 //를 씁니다.'},
+ {q:'10 % 3의 결과는 10을 3으로 나눈 나머지인 1이다.',a:'O',why:'%는 나머지 연산자입니다. 10 = 3 × 3 + 1이므로 1입니다.'},
+ {q:'문자열에도 리스트처럼 insert()나 remove()를 쓸 수 있다.',a:'X',why:"문자열에는 insert·remove가 없어 AttributeError가 납니다. 글자를 바꿀 때는 replace()를 씁니다."},
+ {q:"a = ['A','B','C','D']일 때, a[1:3]은 ['B', 'C']이다.",a:'O',why:'슬라이싱 [1:3]은 1번부터 3번 앞(2번)까지 가져옵니다. 인덱스는 0부터 셉니다.'},
+ {q:'파이썬에서 =는 두 값이 같은지 비교하는 연산자이다.',a:'X',why:'=는 변수에 값을 넣는 대입 연산자입니다. 같은지 비교할 때는 ==를 씁니다.'},
+ {q:'range(1, 10)은 1부터 10까지의 정수를 만든다.',a:'X',why:'끝 값은 포함하지 않으므로 1부터 9까지 만듭니다.'},
+ {q:'if문과 for문의 첫 줄 끝에는 콜론(:)을 붙이고, 그 안에서 실행할 문장은 들여쓴다.',a:'O',why:'콜론과 들여쓰기로 조건·반복에 속한 문장을 구분합니다. 빠뜨리면 오류가 납니다.'},
+ {q:'반복문 안에서 break를 만나면 반복을 즉시 끝낸다.',a:'O',why:'break는 반복을 끝내고, continue는 이번 차례만 건너뛰고 다음 반복으로 넘어갑니다.'},
+ {q:"print('3' + 4)를 실행하면 7이 출력된다.",a:'X',why:"문자열과 정수는 더할 수 없어 TypeError가 납니다. int('3') + 4로 바꿔야 7이 됩니다."}
+];
+const SNIPS=[
+ {t:'세 수를 한 줄로 입력받아 정수로 바꾸기',code:['a, b, c = ',0,"(int, input('숫자 3개: ').split())"]},
+ {t:'7512분을 일과 남은 분으로 나누기',code:['m = 7512\nday = m ',1,' (24*60)    # 몫: 일 수\nrest = m ',2,' (24*60)   # 나머지: 남은 분']},
+ {t:'리스트에 이름 넣기',code:["names = ['혜린', '은채']\nnames.",3,"('하랑')       # 맨 뒤에 추가\nnames.",4,"(1, '지유')   # 1번 자리에 끼워 넣기"]},
+ {t:'나이에 따라 다르게 출력하기',code:["age = int(input('나이: '))\nif age ",5," 20:          # 20 이상이면\n    print('성인')\n",6,":\n    print('청소년')"]},
+ {t:'주문번호 1번부터 5번까지 출력하기',code:['for i in ',7,"(1, 6):\n    print(i, '번', end=' ')"]}
+];
+const BLANKS=['map','//','%','append','insert','>=','else','range'];
+const BWHY=['split()으로 나눈 문자열 각각에 int를 적용하려면 map(int, ...)을 씁니다.','몫 연산자 //로 7512 ÷ 1440의 몫인 5(일)를 구합니다.','나머지 연산자 %로 하루씩 채우고 남은 312분을 구합니다.','리스트 맨 뒤에 값 하나를 추가할 때는 append()를 씁니다.','원하는 위치에 끼워 넣을 때는 insert(위치, 값)을 씁니다.',"'이상'은 같거나 큰 것이므로 >=를 씁니다.",'앞의 조건이 거짓일 때 실행할 부분은 else로 씁니다.','range(1, 6)은 1부터 5까지의 정수를 만듭니다.'];
+const CHIPS=BLANKS.concat(['/','extend','==','len']);
+const PAIRS=[
+ {c:'print(17 // 5)',o:'3'},
+ {c:'print(2 ** 3)',o:'8'},
+ {c:"print('집' * 3)",o:'집집집'},
+ {c:"print(['A','B','C','D'][::-1])",o:"['D', 'C', 'B', 'A']"},
+ {c:"cafe = [['커피','라떼'], [3500, 5400]]\nprint(cafe[1][0])",o:'3500'},
+ {c:"print(type('18'))",o:"<class 'str'>"},
+ {c:"print(len(['라떼','차','에이드','쿠키']))",o:'4'}
+];
+const OUTS=PAIRS.map(p=>p.o).concat(['3.4','집3']);
+const PWHY=['//는 몫 연산자라 17 ÷ 5의 몫 3이 나옵니다. /였다면 3.4입니다.','**는 거듭제곱이라 2 × 2 × 2 = 8입니다.','문자열 * 정수는 문자열을 그 수만큼 반복합니다.','[::-1]은 리스트를 거꾸로 뒤집습니다.','cafe[1]은 가격 리스트, 그중 [0]번째 값은 3500입니다.',"따옴표로 감싼 '18'은 숫자가 아니라 문자열입니다.",'len()은 리스트에 든 값의 개수를 셉니다.'];
+const SORTS={
+ type:{title:'자료형 분류',lead:"menu = ['커피', '라떼', '차']일 때, 각 식의 결과가 어떤 자료형인지 알맞은 칸으로 옮기세요.",
+  bins:[{k:'int',t:'int',d:'정수'},{k:'float',t:'float',d:'실수'},{k:'str',t:'str',d:'문자열'},{k:'list',t:'list',d:'리스트'}],
+  items:[{t:'7 // 2',b:'int',why:'몫 연산 결과는 정수 3입니다.'},{t:"int('18')",b:'int',why:'int()가 문자열 18을 정수로 바꿉니다.'},{t:"len('파이썬')",b:'int',why:'글자 수 3은 정수입니다.'},
+   {t:'7 / 2',b:'float',why:'/ 나눗셈은 3.5, 실수입니다.'},{t:'18 * 0.5',b:'float',why:'실수와 계산하면 9.0, 실수입니다.'},{t:'10 / 5',b:'float',why:'나누어떨어져도 /의 결과는 2.0, 실수입니다.'},
+   {t:"input('나이: ')",b:'str',why:'input()은 숫자를 입력해도 문자열입니다.'},{t:"'3' * 2",b:'str',why:"문자열 반복이라 '33'이 됩니다."},{t:"str(1) + '번'",b:'str',why:"문자열끼리 이어 붙여 '1번'이 됩니다."},
+   {t:"'a b c'.split()",b:'list',why:"split()은 공백으로 나눈 리스트 ['a','b','c']를 만듭니다."},{t:"['커피'] + ['라떼']",b:'list',why:'리스트끼리 더하면 이어 붙인 리스트가 됩니다.'},{t:'menu[1:3]',b:'list',why:"리스트를 슬라이싱하면 리스트 ['라떼','차']가 나옵니다."}]}
+};
+const STAGES=[{key:'ox',name:'진위형 O·X',c:'var(--blue)',n:OX.length},{key:'fill',name:'코드 빈칸 채우기',c:'var(--red)',n:BLANKS.length},{key:'match',name:'실행 결과 연결',c:'var(--amber)',n:PAIRS.length},{key:'type',name:'자료형 분류',c:'var(--green)',n:SORTS.type.items.length}];
+const TOTAL=STAGES.reduce((s,x)=>s+x.n,0);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const idx=n=>[...Array(n).keys()];
+const CHECK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let S,H={},sel=null,D=null;
+let saved={sid:'',name:''};try{saved=JSON.parse(localStorage.getItem('dsq-who'))||saved}catch(e){}
+function reset(who){S={sid:who.sid||'',name:who.name||'',stage:-1,sent:null,payload:null,scores:[null,null,null,null],wrong:[],
+ ox:{order:shuf(idx(OX.length)),i:0,ans:null,got:0},
+ fill:{place:{},corder:shuf(idx(CHIPS.length)),graded:false},
+ match:{place:{},dorder:shuf(idx(PAIRS.length)),corder:shuf(idx(OUTS.length)),graded:false},
+ type:{bins:{},order:shuf(idx(SORTS.type.items.length)),graded:false}}}
+reset(saved);
+function metro(){
+ $('#metro').innerHTML=STAGES.map((s,i)=>{const sc=S.scores[i];const cls=sc?'done':(S.stage===i?'now':'');
+  return `<li class="st ${cls}" style="--c:${s.c}"><span class="dot">${sc?CHECK:''}</span><b>${s.name}</b><span>${sc?sc.got+' / '+sc.total:s.n+'문항'}</span></li>`}).join('');
+}
+function select(c){document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));sel=c?c.dataset.id:null;if(c)c.classList.add('sel');document.body.classList.toggle('picking',!!c)}
+function render(){
+ sel=null;document.body.classList.remove('picking');metro();
+ const m=$('#app');H={};
+ m.style.setProperty('--c',S.stage>=0&&S.stage<4?STAGES[S.stage].c:'var(--blue)');
+ if(S.stage<0)m.innerHTML=startV();else if(S.stage===0)m.innerHTML=oxV();else if(S.stage===1)m.innerHTML=fillV();else if(S.stage===2)m.innerHTML=matchV();else if(S.stage===3)m.innerHTML=sortV('type');else{m.innerHTML=resultV();sendScore(false)}
+}
+function startV(){
+ return `<section class="panel start"><div><h2>네 관문, ${TOTAL}문항</h2><p class="lead">코랩에서 실습한 파이썬 내용을 확인합니다. 관문마다 채점 결과와 풀이가 바로 나오고, 마지막에 점수와 틀린 문항을 모아 보여 줍니다.</p></div>
+ <ul class="plan">${STAGES.map(s=>`<li style="--c:${s.c}"><b>${s.name}</b><span>${s.n}문항</span></li>`).join('')}</ul>
+ <form class="form" id="startf"><div><label for="sid">학번</label><input id="sid" class="sid" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4,6}" title="숫자 4~6자리" placeholder="20315" value="${esc(S.sid)}"></div><div><label for="nm">이름</label><input id="nm" class="nm" autocomplete="off" required maxlength="20" placeholder="김하늘" value="${esc(S.name)}"></div><button class="go" type="submit">시작하기</button></form><p class="lead" style="margin:0">마지막 관문을 마치면 점수가 선생님께 자동으로 제출됩니다. 학번과 이름을 정확히 입력하세요.</p></section>`;
+}
+function oxV(){
+ const o=S.ox,q=OX[o.order[o.i]];
+ H.tap=a=>answer(a);H.drop=(id,t)=>answer(t);H.pick=false;
+ let card;
+ if(!o.ans)card=`<div class="chip card" data-id="card" tabindex="0" aria-label="문제 카드"><p>${esc(q.q)}</p><small>카드를 O나 X로 끌어다 놓거나, 버튼을 누르세요. 키보드 O·X 키도 됩니다.</small></div>`;
+ else{const ok=o.ans===q.a;card=`<div class="chip card locked ${ok?'ok':'bad'}" data-id="card"><span class="v">${ok?'정답이에요':'아쉬워요 · 정답은 '+q.a}</span><p>${esc(q.q)}</p><span class="why">${esc(q.why)}</span></div>`}
+ return `<section class="panel"><h2>관문 1 · 진위형 O·X</h2><p class="lead">문장이 맞으면 O, 틀리면 X로 보내세요.</p>
+ <div class="ox"><button class="zone o" data-drop="O" ${o.ans?'disabled':''}><b>O</b>맞다</button>
+ <div class="deck"><p class="count">${o.i+1} / ${OX.length}</p>${card}</div>
+ <button class="zone x" data-drop="X" ${o.ans?'disabled':''}><b>X</b>틀리다</button></div>
+ <div class="act">${o.ans?`<button class="go" data-act="next">${o.i+1<OX.length?'다음 문항':'관문 2로'}</button>`:''}<span>맞힌 문항 ${o.got}개</span></div></section>`;
+}
+function answer(a){const o=S.ox;if(o.ans)return;const q=OX[o.order[o.i]];o.ans=a;if(a===q.a)o.got++;else S.wrong.push({s:0,q:q.q,your:a,ans:q.a,why:q.why});render()}
+function chipB(id,text,cls='',suf=''){return `<button type="button" class="chip ${cls}" data-id="${id}">${esc(text)}${suf}</button>`}
+function placeDrop(st){return (id,t)=>{if(st.graded)return;for(const k in st.place)if(st.place[k]===id)delete st.place[k];if(t!=='tray')st.place[t]=id;render()}}
+function fillV(){
+ const st=S.fill;H.pick=!st.graded;H.drop=placeDrop(st);
+ const used=new Set(Object.values(st.place));
+ const slot=b=>{const pid=st.place['b'+b];let inner=`<span class="ph">${b+1}</span>`,fix='';
+  if(pid){const w=CHIPS[+pid.slice(1)];if(st.graded){const ok=w===BLANKS[b];inner=chipB(pid,w,'mono '+(ok?'ok':'bad')+' locked');if(!ok)fix=`<span class="fix">→ ${esc(BLANKS[b])}</span>`}else inner=chipB(pid,w,'mono')}
+  return `<span class="slot cs" data-drop="b${b}" tabindex="0">${inner}</span>${fix}`};
+ const snips=SNIPS.map(s=>`<div class="snip"><h3>${esc(s.t)}</h3><pre class="code">${s.code.map(p=>typeof p==='number'?slot(p):esc(p)).join('')}</pre></div>`).join('');
+ const left=st.corder.filter(i=>!used.has('c'+i));
+ const tray=`<div class="tray" data-drop="tray" tabindex="0">${left.length?left.map(i=>chipB('c'+i,CHIPS[i],'mono'+(st.graded?' locked':''))).join(''):'<span class="ph">모든 빈칸을 채웠어요</span>'}</div>`;
+ const filled=Object.keys(st.place).length,N=BLANKS.length;
+ const expl=st.graded?`<details open><summary>풀이 보기</summary><ul>${BLANKS.map((b,i)=>`<li><b>${i+1}번 ${esc(b)}</b> — ${esc(BWHY[i])}</li>`).join('')}</ul></details>`:'';
+ return `<section class="panel"><h2>관문 2 · 코드 빈칸 채우기</h2><p class="lead">아래 코드 카드를 번호 빈칸에 끌어다 놓아 코드를 완성하세요. 카드 4장은 남습니다.</p>${tray}
+ <div class="snips">${snips}</div>${expl}
+ <div class="act">${st.graded?`<button class="go" data-act="stage">관문 3으로</button><span>${S.scores[1].got} / ${N} 정답</span>`:`<button class="go" data-act="grade" ${filled<N?'disabled':''}>채점하기</button><span>${filled} / ${N} 채움</span>`}</div></section>`;
+}
+function gradeFill(){const st=S.fill;let got=0;BLANKS.forEach((b,i)=>{const w=CHIPS[+st.place['b'+i].slice(1)];if(w===b)got++;else S.wrong.push({s:1,q:SNIPS.find(s=>s.code.includes(i)).t+' · 빈칸 '+(i+1),your:w,ans:b,why:BWHY[i]})});st.graded=true;S.scores[1]={got,total:BLANKS.length};render()}
+function matchV(){
+ const st=S.match,N=PAIRS.length;H.pick=!st.graded;H.drop=placeDrop(st);
+ const used=new Set(Object.values(st.place));
+ const rows=st.dorder.map(i=>{const pid=st.place['d'+i];let inner='<span class="ph">결과를 여기로</span>',cls='',note='';
+  if(pid){const oi=+pid.slice(1);if(st.graded){const ok=OUTS[oi]===PAIRS[i].o;cls=ok?'ok':'bad';if(!ok)note=`<em>정답: ${esc(PAIRS[i].o)}</em>`;inner=chipB(pid,OUTS[oi],'mono '+(ok?'ok':'bad')+' locked')}else inner=chipB(pid,OUTS[oi],'mono')}
+  return `<div class="row ${cls}"><div class="slot" data-drop="d${i}" tabindex="0">${inner}</div><div class="def"><pre class="code">${esc(PAIRS[i].c)}</pre>${note}</div></div>`}).join('');
+ const left=st.corder.filter(i=>!used.has('o'+i));
+ const tray=`<div class="tray" data-drop="tray" tabindex="0">${left.length?left.map(i=>chipB('o'+i,OUTS[i],'mono'+(st.graded?' locked':''))).join(''):'<span class="ph">모든 칸을 채웠어요</span>'}</div>`;
+ const filled=Object.keys(st.place).length;
+ const expl=st.graded?`<details open><summary>풀이 보기</summary><ul>${PAIRS.map((p,i)=>`<li><b class="mono">${esc(p.c.split('\n').pop())}</b> → ${esc(p.o)}: ${esc(PWHY[i])}</li>`).join('')}</ul></details>`:'';
+ return `<section class="panel"><h2>관문 3 · 실행 결과 연결</h2><p class="lead">코드를 실행했을 때 나오는 결과를 코드 옆 칸에 끌어다 놓으세요. 결과 카드 2장은 남습니다.</p>
+ <div class="defs">${rows}</div>${tray}${expl}
+ <div class="act">${st.graded?`<button class="go" data-act="stage">관문 4로</button><span>${S.scores[2].got} / ${N} 정답</span>`:`<button class="go" data-act="grade" ${filled<N?'disabled':''}>채점하기</button><span>${filled} / ${N} 채움</span>`}</div></section>`;
+}
+function gradeMatch(){const st=S.match;let got=0;PAIRS.forEach((p,i)=>{const o=OUTS[+st.place['d'+i].slice(1)];if(o===p.o)got++;else S.wrong.push({s:2,q:p.c.replace('\n',' / '),your:o,ans:p.o,why:PWHY[i]})});st.graded=true;S.scores[2]={got,total:PAIRS.length};render()}
+function binName(cfg,k){return cfg.bins.find(b=>b.k===k).t}
+function sortV(key){
+ const cfg=SORTS[key],st=S[key],si=STAGES.findIndex(s=>s.key===key);
+ H.pick=!st.graded;
+ H.drop=(id,t)=>{if(st.graded)return;if(t==='tray')delete st.bins[id];else st.bins[id]=t;render()};
+ const ch=i=>{const it=cfg.items[i],b=st.bins['s'+i];if(!st.graded)return chipB('s'+i,it.t,'mono');const ok=b===it.b;return chipB('s'+i,it.t,'mono '+(ok?'ok':'bad')+' locked',ok?'':`<span class="to">→ ${esc(binName(cfg,it.b))}</span>`)};
+ const left=st.order.filter(i=>!st.bins['s'+i]);
+ const bins=cfg.bins.map(b=>`<div class="bin" data-drop="${b.k}" tabindex="0"><h3 class="mono">${b.t}</h3><p>${b.d}</p><div class="in">${st.order.filter(i=>st.bins['s'+i]===b.k).map(ch).join('')}</div></div>`).join('');
+ const tray=st.graded?'':`<div class="tray" data-drop="tray" tabindex="0">${left.length?left.map(ch).join(''):'<span class="ph">모든 카드를 옮겼어요</span>'}</div>`;
+ const expl=st.graded?`<details open><summary>풀이 보기</summary><ul>${cfg.items.map(it=>`<li><b class="mono">${esc(it.t)}</b> — ${esc(binName(cfg,it.b))}: ${esc(it.why)}</li>`).join('')}</ul></details>`:'';
+ return `<section class="panel"><h2>관문 ${si+1} · ${cfg.title}</h2><p class="lead">${esc(cfg.lead)}</p>${tray}<div class="bins">${bins}</div>${expl}
+ <div class="act">${st.graded?`<button class="go" data-act="stage">결과 보기</button><span>${S.scores[si].got} / ${cfg.items.length} 정답</span>`:`<button class="go" data-act="grade" ${left.length?'disabled':''}>채점하기</button><span>${cfg.items.length-left.length} / ${cfg.items.length} 옮김</span>`}</div></section>`;
+}
+function gradeSort(key){const cfg=SORTS[key],st=S[key],si=STAGES.findIndex(s=>s.key===key);let got=0;
+ cfg.items.forEach((it,i)=>{const b=st.bins['s'+i];if(b===it.b)got++;else S.wrong.push({s:si,q:it.t,your:binName(cfg,b),ans:binName(cfg,it.b),why:it.why})});
+ st.graded=true;S.scores[si]={got,total:cfg.items.length};render()}
+function resultV(){
+ const got=S.scores.reduce((s,x)=>s+x.got,0),pct=Math.round(got/TOTAL*100);
+ const msg=pct>=90?'훌륭해요. 파이썬 기초를 잘 이해하고 있어요.':pct>=70?'잘했어요. 틀린 문항만 코랩에서 직접 실행해 보세요.':'코랩 실습 파일을 다시 실행해 보고 도전해 보세요.';
+ const bars=STAGES.map((s,i)=>{const sc=S.scores[i];return `<div class="bar" style="--c:${s.c}"><span>${s.name}</span><div class="track"><div class="fill" style="width:${sc.got/sc.total*100}%"></div></div><span class="n">${sc.got}/${sc.total}</span></div>`}).join('');
+ const rows=S.wrong.map(w=>`<tr><td data-l="관문">${esc(STAGES[w.s].name)}</td><td data-l="문항">${esc(w.q)}</td><td data-l="내 답" class="bad">${esc(w.your)}</td><td data-l="정답" class="ok">${esc(w.ans)}</td><td data-l="풀이">${esc(w.why)}</td></tr>`).join('');
+ return `<section class="panel"><h2>결과</h2><div class="score"><b>${got}<small style="font-size:.45em"> / ${TOTAL}</small></b><span>${pct}점</span></div>
+ <p class="who">${esc(S.sid)} ${esc(S.name)} · ${new Date().toLocaleString('ko-KR')} · ${msg}</p>
+ <div class="send" id="sub" role="status"></div>
+ <div class="bars">${bars}</div>
+ <h3 class="sub">틀린 문항 ${S.wrong.length}개</h3>
+ ${S.wrong.length?`<table class="stack"><thead><tr><th>관문</th><th>문항</th><th>내 답</th><th>정답</th><th>풀이</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="lead">모두 맞혔어요.</p>'}
+ <div class="act" style="margin-top:22px"><button class="go" data-act="retry">처음부터 다시 풀기</button><span>다시 풀면 새 기록으로 한 번 더 제출됩니다.</span></div></section>`;
+}
+function subUI(){const el=$('#sub');if(!el)return;const s=S.sent;
+ el.className='send'+(s==='ok'?' ok':s==='err'?' bad':'');
+ el.innerHTML=s==='ok'?`<b>선생님께 제출했어요.</b><span>${esc(S.sentAt)} 제출</span>`:s==='err'?`<b>제출하지 못했어요.</b><span>${esc(S.err)}</span><button class="go ghostbtn" data-act="resend">다시 보내기</button>`:'<b>점수를 선생님께 보내는 중…</b>';}
+async function sendScore(force){
+ if(S.sent==='ok'||S.sent==='busy'||(S.sent==='err'&&!force)){subUI();return}
+ if(!window.Collector){S.sent='err';S.err='전송 모듈을 불러오지 못했어요. 이 화면을 캡처해 선생님께 보여 주세요.';subUI();return}
+ if(!S.payload){const got=S.scores.reduce((t,x)=>t+x.got,0);
+  S.payload={quiz:QUIZ,sid:S.sid,name:S.name,got,total:TOTAL,attempt:Collector.attempt(QUIZ),
+   stages:STAGES.map((s,i)=>s.name+' '+S.scores[i].got+'/'+S.scores[i].total).join(', '),
+   wrong:S.wrong.map(w=>'['+STAGES[w.s].name+'] '+w.q+' (내 답 '+w.your+' / 정답 '+w.ans+')').join('\n')}}
+ S.sent='busy';subUI();
+ try{await Collector.send(S.payload);S.sent='ok';S.sentAt=new Date().toLocaleTimeString('ko-KR')}
+ catch(e){S.sent='err';S.err=e.name==='AbortError'?'응답이 없어요. 인터넷 연결을 확인하고 다시 보내세요.':e.message}
+ subUI();
+}
+function act(a){
+ if(a==='next'){const o=S.ox;o.i++;o.ans=null;if(o.i>=OX.length){S.scores[0]={got:o.got,total:OX.length};S.stage=1}render()}
+ else if(a==='grade'){S.stage===1?gradeFill():S.stage===2?gradeMatch():gradeSort('type')}
+ else if(a==='stage'){S.stage++;render();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='resend'){sendScore(true)}
+ else if(a==='retry'){reset({sid:S.sid,name:S.name});S.stage=0;render();window.scrollTo({top:0,behavior:'smooth'})}
+}
+const hit=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest('[data-drop]')};
+const clearOver=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+let sv=0,raf=0;
+const auto=()=>{if(!D||!D.g||!sv){raf=0;return}window.scrollBy(0,sv);raf=requestAnimationFrame(auto)};
+const endDrag=d=>{d.g.remove();d.c.classList.remove('lift');clearOver();document.body.classList.remove('dragging');sv=0};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('locked')||e.button>0)return;D={c,x:e.clientX,y:e.clientY,g:null}});
+document.addEventListener('pointermove',e=>{
+ if(!D)return;
+ if(!D.g){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;const r=D.c.getBoundingClientRect();D.g=D.c.cloneNode(true);D.g.classList.add('ghost');D.g.classList.remove('sel');D.g.style.width=r.width+'px';D.dx=D.x-r.left;D.dy=D.y-r.top;document.body.append(D.g);D.c.classList.add('lift');document.body.classList.add('dragging');select(null)}
+ D.g.style.transform=`translate(${e.clientX-D.dx}px,${e.clientY-D.dy}px) rotate(-2deg)`;
+ const t=hit(e);clearOver();if(t&&!t.disabled)t.classList.add('over');e.preventDefault();
+ const E=80,y=e.clientY;sv=y<E?-Math.ceil((E-y)/4):y>innerHeight-E?Math.ceil((y-innerHeight+E)/4):0;if(sv&&!raf)raf=requestAnimationFrame(auto);
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+ if(!D)return;const d=D;D=null;
+ if(d.g){endDrag(d);const t=hit(e);if(t&&!t.disabled&&H.drop)H.drop(d.c.dataset.id,t.dataset.drop)}
+ else if(H.pick){const z=d.c.closest('[data-drop]'),sc=sel&&document.querySelector('.chip[data-id="'+sel+'"]'),sz=sc&&sc.closest('[data-drop]');
+  if(sel&&sel!==d.c.dataset.id&&z&&sz&&z!==sz&&H.drop){const id=sel;select(null);H.drop(id,z.dataset.drop)}else select(sel===d.c.dataset.id?null:d.c)}
+});
+document.addEventListener('pointercancel',()=>{if(D){if(D.g)endDrag(D);else D.c.classList.remove('lift');D=null}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(a){act(a.dataset.act);return}
+ const c=e.target.closest('.chip');if(c){if(e.detail===0&&H.pick&&!c.classList.contains('locked'))select(sel===c.dataset.id?null:c);return}
+ const t=e.target.closest('[data-drop]');if(!t)return;
+ if(sel&&H.drop){const id=sel;select(null);H.drop(id,t.dataset.drop)}else if(H.tap)H.tap(t.dataset.drop);
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input'))return;
+ const t=e.target.closest('[data-drop]');
+ if(t&&t.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();return}
+ if(S.stage===0){const k=e.key.toLowerCase();if(!S.ox.ans&&(k==='o'||k==='x')){answer(k.toUpperCase())}else if(S.ox.ans&&e.key==='Enter'&&!e.target.closest('button'))act('next')}
+});
+document.addEventListener('submit',e=>{e.preventDefault();S.sid=$('#sid').value.trim();S.name=$('#nm').value.trim();try{localStorage.setItem('dsq-who',JSON.stringify({sid:S.sid,name:S.name}))}catch(err){}S.stage=0;render()});
+render();
+}
+</script>
+</body>
+</html>
