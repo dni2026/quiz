@@ -58,6 +58,8 @@ h2{font-size:26px;line-height:1.2;margin:0 0 6px}
 .tray{display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-radius:16px;background:var(--card);border:2px dashed var(--line);min-height:80px;margin:18px 0}
 .tray.over{border-color:var(--c)}
 .tray{position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+
+.tray.done{position:static;box-shadow:none}
 body.dragging{user-select:none;-webkit-user-select:none}
 .ph{color:var(--mute);font-size:14px;align-self:center}
 .defs{display:grid;gap:10px}
@@ -199,7 +201,7 @@ function matchV(){
   if(pid){const ti=+pid.slice(1);if(st.graded){const ok=ti===i;cls=ok?'ok':'bad';if(!ok)note=`<em>정답: ${esc(TERMS[i])}</em>`;inner=chipB(pid,TERMS[ti],(ok?'ok':'bad')+' locked')}else inner=chipB(pid,TERMS[ti])}
   return `<div class="row ${cls}"><div class="slot" data-drop="d${i}" tabindex="0">${inner}</div><div class="def">${esc(DEFS[i])}${note}</div></div>`}).join('');
  const left=st.corder.filter(i=>!used.has('t'+i));
- const tray=`<div class="tray" data-drop="tray" tabindex="0">${left.length?left.map(i=>chipB('t'+i,TERMS[i],st.graded?'locked':'')).join(''):'<span class="ph">모든 칸을 채웠어요</span>'}</div>`;
+ const tray=`<div class="tray${st.graded?' done':''}" data-drop="tray" tabindex="0">${left.length?left.map(i=>chipB('t'+i,TERMS[i],st.graded?'locked':'')).join(''):'<span class="ph">모든 칸을 채웠어요</span>'}</div>`;
  const filled=Object.keys(st.place).length;
  return `<section class="panel"><h2>관문 2 · 용어 연결</h2><p class="lead">설명에 알맞은 용어를 끌어다 놓으세요. 용어 카드 2장은 남습니다.</p>
  <div class="defs">${rows}</div>${tray}
