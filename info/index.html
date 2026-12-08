@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정보 1~5단원 형성평가</title>
+<meta name="claude:search" content="고등학교 정보 1~5단원의 용어와 개념을 확인하는 한 페이지 웹 형성평가. 30문항을 끌어다 놓기, 진위형 OX, 선 잇기, 분류, 5지선다로 풀고 바로 채점과 해설을 본다. 분홍색 OMR 답안지처럼 생긴 퀴즈, 시험지, 쪽지시험.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm test paper  IDEA Korean OMR answer card  PICTURE the working sheet; bubble strip fills as you answer
+   COLOUR white, rose, black marks  TYPE IBM Plex Sans KR + Plex Mono  LAYOUT one column form (이전 형성평가와 같은 모양) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1015);--ink:light-dark(#1d1418,#f8ecf0);--rose:light-dark(#b8285a,#ff8fb1);--tint:light-dark(#fdeaf0,#321a24);--line:light-dark(#e7a9bf,#70405a);--soft:light-dark(#6b4b57,#d2b0bd);--ok:light-dark(#0b6b4f,#6fd9b1);--onrose:light-dark(#fff,#2a0d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.w{max-width:820px;margin:auto;padding-inline:16px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}h2{font-size:24px;margin:0}p{margin:0 0 10px}
+input,textarea,button{font:inherit;font-size:16px;color:inherit}
+input[type=text],textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:6px 10px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+code{font-family:"IBM Plex Mono",monospace;font-size:15px;overflow-wrap:anywhere}.scroll{overflow-x:auto}
+button{min-height:46px;padding:8px 20px;border-radius:6px;border:1.5px solid var(--rose);background:var(--bg);color:var(--rose);font-weight:700;cursor:pointer}
+button.main{background:var(--rose);color:var(--onrose)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--tint);padding:32px 0 24px;border-bottom:2px solid var(--rose)}header p{max-width:60ch}
+.id{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.id label{font-weight:500;flex:1 1 160px}.id input{width:100%;display:block}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+#bar .w{display:flex;align-items:center;gap:12px}#dots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;flex:1}
+#dots a{height:32px;border:1.5px solid var(--rose);border-radius:16px;display:grid;place-items:center;font-size:13px;color:var(--rose);text-decoration:none}
+#dots a.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}#dots a.o{background:var(--ok);border-color:var(--ok);color:var(--bg)}#dots a.x{background:var(--rose);color:var(--onrose)}
+#cnt{white-space:nowrap;font-weight:700}
+@media(max-width:600px){#bar .w{gap:8px}#dots{gap:2px}#cnt{font-size:13px}}
+</style>
+<header><div class="w"><h1>정보 1~5단원 형성평가</h1>
+<p>고등학교 정보. 1~5단원의 핵심 용어와 개념을 확인합니다. 30문항 100점이며 여러 개를 맞히는 문항에는 부분 점수가 있습니다. 블록은 끌어다 놓거나, 블록과 놓을 곳을 차례로 눌러도 됩니다.</p><p><b>처음 채점한 점수가 선생님께 자동으로 제출됩니다.</b></p>
+<div class="id"><label>학번<input type="text" id="sid" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4,6}" title="숫자 4~6자리"></label><label>이름<input type="text" id="snm" autocomplete="off" required maxlength="20"></label></div></div></header>
+<nav id="bar" aria-label="문항 바로가기"><div class="w"><div id="dots"></div><span id="cnt">0 / 30</span></div></nav>
+<style>
+.part{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--rose);color:var(--rose)}.part span{white-space:nowrap}
+.q{border:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line)}.q legend{float:left;width:100%;font-weight:700;font-size:17px;margin-bottom:12px;padding:0}.q legend+*{clear:both}
+.q legend small{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}.hint,.cap{font-size:15px;color:var(--soft)}.cap{margin:8px 0 0}
+.c{position:relative;display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 8px;border-radius:6px;cursor:pointer}.c:hover{background:var(--tint)}
+.c input,.cr input{position:absolute;opacity:0}.b{flex:none;width:24px;height:34px;border:1.5px solid var(--rose);border-radius:12px;display:grid;place-items:center;font-size:14px;color:var(--rose)}
+.c input:checked+.b{background:var(--ink);border-color:var(--ink);color:var(--bg)}.c input:focus-visible+.b{outline:3px solid var(--rose);outline-offset:2px}
+.ox{display:flex;gap:12px}.ox .c{padding:0}.ox .b{width:88px;height:56px;border-radius:28px;font-size:24px;font-weight:700}
+pre.box{margin:0;overflow-x:auto;white-space:pre}pre+.cap{margin:8px 0 12px}.box{background:var(--tint);border-radius:8px;padding:14px 16px;margin-bottom:12px}.box .c:hover{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.cr{position:relative;display:grid;grid-template-columns:4em minmax(0,1fr) 4em;align-items:center;gap:8px;min-height:40px;padding:0 8px;border-radius:6px;font-size:15px;cursor:pointer}.cr:hover{background:var(--bg)}.cr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}.tr{position:relative;height:18px;background:linear-gradient(currentColor,currentColor) 40% 0/1px 100% no-repeat}.tr i{position:absolute;height:18px;background:var(--rose)}.tr i.n{background:var(--soft)}.cr:has(:checked){background:var(--ink);color:var(--bg)}.cr:has(:checked) .tr i{background:var(--bg)}.cr:has(:focus-visible){outline:3px solid var(--rose)}
+.ex{margin-top:14px;padding:12px 16px;border-radius:8px;background:var(--tint)}.ex b.o{color:var(--ok)}.ex b.x{color:var(--rose)}
+.tk{min-height:44px;padding:8px 14px;border:1.5px solid var(--rose);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:500;line-height:1.35;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%;box-shadow:0 2px 0 var(--line)}
+.code{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace!important;font-size:15px!important;overflow-wrap:anywhere}
+.tk:disabled,.nd:disabled{cursor:default}.tk.on,.nd.on{background:var(--rose)!important;color:var(--onrose)}
+.good{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1.5px var(--ok)}.bad{border:2px dashed var(--rose)!important}
+.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;box-shadow:0 8px 18px #0005;margin:0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:68px;padding:12px;background:var(--tint);border-radius:8px;margin-bottom:14px;align-items:center}
+.slot{display:inline-flex;min-width:92px;min-height:48px;border:2px dashed var(--line);border-radius:8px;vertical-align:middle;align-items:center;max-width:100%}.slot .tk{width:100%}.over{background:var(--line)!important}
+.tpl{line-height:3.4;white-space:pre-wrap}.tpl .slot{margin:2px 4px;line-height:1.4}.tpl.code{padding:6px 14px;border:1px solid var(--line);border-radius:8px}
+.ord>div{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;margin-bottom:6px}.ord b{color:var(--rose)}.ord .slot{width:100%}
+.bks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bks>div{display:flex;flex-direction:column}.bks b{text-align:center;color:var(--rose);padding-bottom:4px}.bk{flex:1;display:flex;flex-direction:column;gap:8px;min-height:120px;padding:10px;border:2px dashed var(--line);border-radius:8px}
+.lk{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(44px,12vw,110px)}.lk>div{display:flex;flex-direction:column;gap:10px;justify-content:space-between}.lk svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.nd{min-height:52px;padding:8px 12px;color:var(--ink);font-weight:500;line-height:1.35;text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none}.nd.ln2{background:var(--tint)}
+.lk line{stroke:var(--ink);stroke-width:3}.lk circle{fill:var(--ink)}.lk .tmp{stroke:var(--rose);stroke-dasharray:6 5}.lk line.g{stroke:var(--ok)}.lk circle.g{fill:var(--ok)}.lk line.r{stroke:var(--rose);stroke-dasharray:6 5}.lk circle.r{fill:var(--rose)}
+textarea{width:100%;min-height:130px;margin-top:12px}#end{padding:28px 0 64px}.btns{display:flex;flex-wrap:wrap;gap:10px}
+#res{background:var(--tint);border:2px solid var(--rose);border-radius:8px;padding:22px;margin-bottom:20px}#sc{font-size:56px;line-height:1.1;font-weight:700}.pr{display:grid;grid-template-columns:10.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0}.pr div{height:14px;background:var(--bg);border:1px solid var(--line)}.pr div i{display:block;height:100%;background:var(--rose)}.pr span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.lk{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.nd{padding:8px;font-size:15px}.nd.code{font-size:13px!important}.bk{padding:6px}.bk .tk{padding:8px}}
+</style>
+<main class="w"><form id="f" autocomplete="off"><div id="qs"></div>
+<div id="end"><section id="res" hidden tabindex="-1" aria-live="polite"></section><p id="msg" role="status"></p><div class="btns"><button class="main" id="go" type="submit">채점하기</button><button type="button" id="retry" hidden>틀린 문제 다시 풀기</button><button type="button" id="copy" hidden>결과 복사</button><button type="button" id="reset">처음부터</button></div><textarea id="out" hidden readonly aria-label="결과 내용"></textarea></div></form></main>
+<script src="../assets/collector.js"></script>
+<script>
+{
+const QUIZ='정보 1-5단원'; // 구글 시트에 생기는 탭 이름
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=['Ⅰ. 컴퓨팅 시스템','Ⅱ. 데이터','Ⅲ. 알고리즘과 프로그래밍','Ⅳ. 인공지능','Ⅴ. 디지털 문화'];
+const K={order:'순서 놓기',link:'선 잇기',bucket:'나누어 담기',fill:'빈칸에 끌어다 놓기',hot:'짚어 고르기',mc:'5지선다',ox:'진위형'};
+const H={order:'블록을 끌어 번호 칸에 순서대로 놓으세요.',link:'왼쪽과 오른쪽을 차례로 누르거나 끌어서 이으세요.',bucket:'카드를 끌어 알맞은 상자에 담으세요.',fill:'블록을 끌어 빈칸에 놓으세요. 남는 블록이 있습니다.',ox:'맞으면 O, 틀리면 X를 고르세요.'};
+// p 영역, k 유형, w 배점(없으면 3), a 정답: fill·order는 칸별 블록 번호, bucket은 카드별 상자 번호, ox는 0=O 1=X. link는 l의 짝이 정답, rt는 오른쪽 표시 순서
+const Q=[
+{p:0,k:'link',w:4,t:'네트워크 용어와 뜻을 이으시오.',l:[['IP 주소','네트워크에서 기기를 구분하는 주소'],['프로토콜','통신할 때 지키는 약속'],['라우터','서로 다른 네트워크를 잇고 데이터의 경로를 정함'],['DNS','도메인 이름을 IP 주소로 바꿔 줌']],rt:[2,0,3,1],ex:'누리집 주소를 입력하면 DNS가 IP 주소를 알려 주고, 라우터를 거쳐 데이터가 오갑니다.'},
+{p:0,k:'bucket',t:'통신 방식을 유선과 무선으로 나누시오.',z:['유선','무선'],tk:['와이파이(Wi-Fi)','랜(LAN) 케이블','블루투스','광케이블','5G 이동 통신'],a:[1,0,1,0,1],ex:'유선은 안정적이고, 무선은 이동하면서 쓰기 편리합니다.'},
+{p:0,k:'order',w:4,t:'온도를 자동으로 조절하는 사물 인터넷 온실의 동작을 순서대로 놓으시오.',tk:['서버가 받은 값이 기준보다 높은지 판단한다.','액추에이터가 환풍기를 돌린다.','센서가 온도를 측정한다.','측정값을 네트워크로 서버에 보낸다.','서버가 환풍기를 켜라는 신호를 보낸다.'],a:[2,3,0,4,1],ex:'센서로 감지하고, 네트워크로 전달해 판단한 다음, 액추에이터로 동작합니다.'},
+{p:0,k:'ox',t:'액추에이터는 신호를 받아 움직임, 빛, 소리 등의 동작을 하는 장치이다.',a:0,ex:'모터, LED, 스피커 등이 있습니다. 반대로 주변 환경을 감지하는 장치는 센서입니다.'},
+{p:0,k:'mc',t:'집에서 여러 기기가 인터넷 회선 하나를 유선과 무선으로 함께 쓰게 해 주는 장치는?',o:['센서','액추에이터','유무선 공유기','백신 프로그램','웹 브라우저'],a:2,ex:'유무선 공유기는 각 기기에 IP 주소를 나누어 주어 함께 인터넷을 쓰게 합니다.'},
+{p:1,k:'link',w:4,t:'데이터 압축·암호화 용어와 뜻을 이으시오.',l:[['무손실 압축','풀면 원본과 똑같아짐'],['손실 압축','일부 정보를 버려 크기를 줄임'],['런 렝스 기법','반복되는 값을 값과 횟수로 나타냄'],['암호화','키가 없으면 알아볼 수 없게 바꿈']],rt:[3,0,2,1],ex:'압축의 목적은 크기를 줄이는 것이고, 암호화의 목적은 내용을 보호하는 것입니다.'},
+{p:1,k:'mc',t:'AAAABBBCC를 런 렝스 기법(값 다음에 횟수를 적음)으로 압축한 것은?',o:['A4B3C2','ABC9','A3B4C2','AABBCC','A2B3C4'],a:0,ex:'A가 4번, B가 3번, C가 2번 이어집니다. 아홉 글자가 여섯 글자로 줄었습니다.'},
+{p:1,k:'fill',t:'암호화에 대한 설명을 완성하시오.',tp:'원래 데이터인 평문을 알아볼 수 없는 @ 으로 바꾸는 것을 암호화라 하고, 다시 평문으로 되돌리는 것을 @ 라 한다. 이때 @ 를 사용한다.',tk:['복호화','압축','키','암호문','센서'],a:[3,0,2],ex:'키가 알려지면 다른 사람도 암호문을 풀 수 있으므로 키 관리가 중요합니다.'},
+{p:1,k:'fill',t:'빅데이터의 특성을 완성하시오.',tp:'데이터의 양이 매우 많은 것은 @ , 형태와 종류가 여러 가지인 것은 @ , 빠르게 만들어지고 처리되는 것은 @ 이다.',tk:['속도','대칭성','규모','압축률','다양성'],a:[2,4,0],ex:'규모(Volume), 다양성(Variety), 속도(Velocity)를 빅데이터의 3V라고 합니다.'},
+{p:1,k:'order',w:4,t:'공공 자전거 대여 데이터를 분석하는 과정을 순서대로 놓으시오.',tk:['시각화와 분석: 기온과 대여량의 관계를 그래프로 살핀다.','문제 정의: ‘언제 대여량이 늘어날까?’를 정한다.','결론과 제안: 자전거 배치 방안을 제안한다.','데이터 수집: 대여 기록 CSV 파일을 구한다.','데이터 전처리: 빈 값과 잘못된 값을 정리한다.'],a:[1,3,4,0,2],ex:'문제 정의 → 데이터 수집 → 데이터 전처리 → 시각화와 분석 → 결론과 제안입니다.'},
+{p:1,k:'link',w:4,t:'데이터 분석 용어와 자전거 대여 데이터의 사례를 이으시오.',l:[['결측치','풍속 칸이 비어 있음'],['이상치','기온이 500℃로 적혀 있음'],['상관계수','기온과 대여량의 관계를 0.608로 나타냄'],['시각화','시간별 대여량을 꺾은선그래프로 그림']],rt:[2,3,1,0],ex:'결측치는 비어 있는 값, 이상치는 크게 벗어난 값, 상관계수는 두 속성의 관계를 −1~1로 나타낸 값입니다.'},
+{p:1,k:'bucket',t:'자전거 대여 데이터의 속성을 수치형과 범주형으로 나누시오.',z:['수치형','범주형'],tk:['비가 왔는지 (예, 아니요)','기온 (℃)','대여량 (대)','대여소 이름','풍속 (m/s)'],a:[1,0,0,1,0],ex:'크기를 재거나 개수를 센 값은 수치형, 종류를 구분하는 값은 범주형입니다.'},
+{p:1,k:'ox',t:'기온과 자전거 대여량의 상관계수가 0.608이면, 기온이 대여량을 늘린 원인임이 증명된 것이다.',a:1,ex:'상관관계는 함께 변하는 정도일 뿐입니다. 시각이나 계절 같은 다른 요인이 있을 수 있어 인과관계를 단정할 수 없습니다.'},
+{p:2,k:'link',w:4,t:'문제 해결 용어와 뜻을 이으시오.',l:[['핵심 요소 추출','문제 해결에 필요한 것만 남김'],['문제 분해','큰 문제를 작은 문제로 나눔'],['모델링','핵심 요소의 관계를 그림, 식 등으로 나타냄'],['알고리즘','문제를 해결하는 절차']],rt:[1,3,0,2],ex:'핵심 요소 추출, 문제 분해, 모델링으로 복잡한 문제를 단순하게 만드는 것을 추상화라고 합니다.'},
+{p:2,k:'mc',t:'이진 탐색을 하기 위해 꼭 필요한 조건은?',o:['자료의 개수가 짝수여야 한다.','자료가 모두 문자여야 한다.','같은 값이 두 개 이상 있어야 한다.','자료가 크기 순서로 정렬되어 있어야 한다.','찾는 값이 맨 앞에 있어야 한다.'],a:3,ex:'가운데 값과 비교해 찾는 범위를 절반씩 줄이므로 정렬되어 있어야 합니다.'},
+{p:2,k:'ox',t:'순차 탐색은 처음부터 하나씩 차례로 비교하며 값을 찾는다.',a:0,ex:'정렬되지 않은 자료에서도 쓸 수 있지만, 자료가 많으면 오래 걸릴 수 있습니다.'},
+{p:2,k:'bucket',c:1,t:'파이썬 명령어를 제어 구조에 따라 나누시오.',z:['선택 구조','반복 구조'],tk:['for','if','while','elif'],a:[1,0,1,0],ex:'선택 구조는 조건에 따라 다른 일을 하고, 반복 구조는 같은 일을 되풀이합니다.'},
+{p:2,k:'fill',w:4,c:1,t:'두 수를 더하는 함수를 만들고 불러오는 코드를 완성하시오.',tp:'@ add(a, b):\n    @ a + b\nprint(@(3, 5))  # 8 출력',tk:['return','import','add','class','def'],a:[4,0,2],ex:'def로 함수를 만들고, return으로 결과를 돌려주며, 함수 이름으로 불러옵니다.'},
+{p:2,k:'mc',c:1,t:'2차원 리스트 s = [[80, 90], [70, 60]]에서 90을 나타내는 것은?',o:['s[0][0]','s[0][1]','s[1][0]','s[1][1]','s[1][2]'],a:1,ex:'인덱스는 0부터 시작합니다. 90은 0번 행의 1번 열에 있습니다.'},
+{p:2,k:'link',w:4,t:'객체 지향 프로그래밍 용어와 뜻을 이으시오.',l:[['클래스','객체를 만드는 설계도'],['객체','클래스로 만들어 낸 것'],['속성','객체가 가진 데이터'],['메서드','객체가 하는 동작']],rt:[3,1,0,2],ex:'자동차 설계도가 클래스라면, 만들어진 자동차는 객체, 색은 속성, 달리기는 메서드입니다.'},
+{p:3,k:'fill',t:'지능 에이전트에 대한 설명을 완성하시오.',tp:'지능 에이전트는 주변 환경을 @ 하고, 얻은 정보로 스스로 @ 하여, 목표에 맞게 @ 한다.',tk:['판단','압축','인식','행동','암호화'],a:[2,0,3],ex:'로봇 청소기는 장애물을 인식하고, 갈 길을 판단하고, 움직입니다.'},
+{p:3,k:'link',w:4,t:'기계학습 용어와 뜻을 이으시오.',l:[['지도 학습','정답이 있는 데이터로 배움'],['비지도 학습','정답 없이 데이터의 특징을 찾음'],['강화 학습','보상을 받으며 좋은 행동을 배움'],['딥러닝','인공 신경망을 여러 층 쌓아 배움']],rt:[2,0,3,1],ex:'비슷한 것끼리 묶는 군집은 비지도 학습의 예입니다.'},
+{p:3,k:'bucket',t:'기계학습으로 풀 문제를 회귀와 분류로 나누시오.',z:['회귀','분류'],tk:['내일의 자전거 대여량(대) 예측','자전거가 부족할 대여소인지 판별','내일의 기온(℃) 예측','스팸 메일인지 판별'],a:[0,1,0,1],ex:'대여량처럼 수를 예측하면 회귀, 부족한지 아닌지처럼 종류를 맞히면 분류입니다.'},
+{p:3,k:'ox',t:'기계학습 모델의 성능은 학습에 쓴 훈련 데이터로만 확인하면 된다.',a:1,ex:'이미 본 데이터에서는 점수가 높게 나올 수 있으므로, 따로 떼어 둔 테스트 데이터로 평가합니다.'},
+{p:3,k:'mc',t:'한 나라 사람의 얼굴만 학습한 인공지능이 다른 나라 사람의 얼굴을 잘 알아보지 못했다. 원인은?',o:['데이터 압축','데이터 암호화','데이터 시각화','데이터 백업','데이터 편향'],a:4,ex:'학습 데이터가 한쪽으로 치우치면 인공지능의 결과도 공정하지 않을 수 있습니다.'},
+{p:4,k:'link',w:4,t:'정보 보안 용어와 뜻을 이으시오.',l:[['기밀성','허가된 사람만 정보에 접근할 수 있음'],['무결성','정보가 허가 없이 바뀌지 않음'],['가용성','필요할 때 정보를 쓸 수 있음'],['인증','사용자가 본인인지 확인함']],rt:[2,0,3,1],ex:'기밀성, 무결성, 가용성을 정보 보안의 3요소라고 합니다.'},
+{p:4,k:'bucket',t:'보호해야 할 정보와 공유해야 할 정보로 나누시오.',z:['보호해야 할 정보','공유해야 할 정보'],tk:['주민등록번호','감염병 예방 수칙','친구의 연락처','재난 대피 안내','자전거 이용자의 이동 기록','공공 자전거 대여소 위치'],a:[0,1,0,1,0,1],ex:'개인을 알아볼 수 있거나 사생활이 드러나는 정보는 보호하고, 여러 사람의 안전과 편의에 도움이 되는 정보는 공유합니다.'},
+{p:4,k:'ox',t:'인터넷에 무료로 공개된 사진에는 저작권이 없다.',a:1,ex:'무료로 볼 수 있어도 저작권은 저작자에게 있습니다. 이용 조건을 확인해야 합니다.'},
+{p:4,k:'bucket',t:'보안 위협과 보호 방법으로 나누시오.',z:['보안 위협','보호 방법'],tk:['방화벽','랜섬웨어','이중 인증','피싱','정기 백업','디도스(DDoS)'],a:[1,0,1,0,1,0],ex:'랜섬웨어는 파일을 암호화해 돈을 요구하고, 피싱은 속여서 정보를 빼내며, 디도스는 서비스를 마비시킵니다.'},
+{p:4,k:'mc',t:'디지털 사회의 변화와 진로에 대한 생각으로 가장 알맞은 것은?',o:['인공지능이 모든 직업을 대신하므로 진로 준비는 필요 없다.','새 직업이 생기고 일하는 방식도 바뀌므로 필요한 역량을 계속 키운다.','컴퓨터 관련 직업만 디지털 기술의 영향을 받는다.','한번 정한 진로 계획은 바꾸지 않아야 한다.','기술이 발전해도 일하는 방식은 그대로이다.'],a:1,ex:'디지털 기술은 거의 모든 분야의 일하는 방식을 바꿉니다. 변화를 살피며 진로를 설계해야 합니다.'}];
+const N=Q.length,pt=q=>q.w||3;
+let A=Q.map(()=>({})),graded=false,locked=Q.map(()=>false),shown=Q.map(()=>false),first=null,warned=false,sel=null,d=null,noClick=false,sure=false,pay=null,sent='',err='';
+const drag=q=>q.tk!==undefined;
+const marks=(q,i)=>{const s=A[i];if(q.k==='link')return q.l.map((_,j)=>s[j]===j);if(q.k==='bucket')return q.a.map((z,j)=>s[j]===z);if(drag(q))return q.a.map((t,z)=>s[t]===z);return[s.v===q.a]};
+const ok=(q,i)=>marks(q,i).every(Boolean),got=(q,i)=>{const m=marks(q,i);return Math.floor(pt(q)*m.filter(Boolean).length/m.length+1e-9)};
+const done=(q,i)=>{const n=Object.keys(A[i]).length;return q.k==='link'?n===q.l.length:q.k==='bucket'?n===q.tk.length:drag(q)?n===q.a.length:n===1};
+const total=()=>Q.reduce((s,q,i)=>s+got(q,i),0),full=j=>Q.reduce((s,q)=>s+(q.p===j?pt(q):0),0),part=j=>Q.reduce((s,q,i)=>s+(q.p===j?got(q,i):0),0);
+const wrong=()=>Q.map((q,i)=>ok(q,i)?0:i+1).filter(Boolean);
+const tok=(q,i,t)=>{let c='';const z=A[i][t];if(shown[i]&&z!==undefined)c=(q.k==='bucket'?q.a[t]===z:q.a[z]===t)?' good':' bad';const on=!!(sel&&sel.i===i&&sel.t===t);return`<button type="button" class="tk${q.c?' code':''}${c}${on?' on':''}" data-t="${t}" aria-pressed="${on}" ${locked[i]?'disabled':''}>${esc(q.tk[t])}</button>`};
+const zone=(q,i,z,cls,name)=>`<span class="${cls}" data-z="${z}" role="group" tabindex="${locked[i]?-1:0}" aria-label="${esc(name)}">${q.tk.map((_,t)=>A[i][t]===z?tok(q,i,t):'').join('')}</span>`;
+const radio=(i,j)=>`<input type="radio" name="q${i}" value="${j}" ${A[i].v===j?'checked':''} ${locked[i]?'disabled':''}>`;
+const widget=(q,i)=>{const s=A[i];
+if(drag(q)){let z='',n=0;
+if(q.k==='fill')z=`<div class="tpl${q.c?' code':''}">${esc(q.tp).replace(/@/g,()=>{const m=n++;return zone(q,i,m,'slot',`빈칸 ${m+1}`)})}</div>`;
+else if(q.k==='order')z='<div class="ord">'+q.a.map((_,m)=>`<div><b>${m+1}</b>${zone(q,i,m,'slot',`${m+1}번째 칸`)}</div>`).join('')+'</div>';
+else z='<div class="bks">'+q.z.map((b,m)=>`<div><b>${b}</b>${zone(q,i,m,'bk',b+' 상자')}</div>`).join('')+'</div>';
+const left=q.tk.map((_,t)=>s[t]===undefined?tok(q,i,t):'').join('');
+return`<div class="bank" data-z="-1" role="group" aria-label="블록 모음" tabindex="${locked[i]?-1:0}">${left||'<span class="cap">블록을 모두 놓았습니다.</span>'}</div>${z}`}
+if(q.k==='link'){const nd=(sd,j,x)=>{const L=sd==='L',on=sel&&sel.i===i&&sel.side===sd&&sel.j===j,lk=L?s[j]!==undefined:Object.values(s).includes(j),c=shown[i]&&L&&lk?(s[j]===j?' good':' bad'):'';return`<button type="button" class="nd ${sd}${lk?' ln2':''}${c}${on?' on':''}${q.c&&L?' code':''}" data-s="${sd}" data-j="${j}" ${locked[i]?'disabled':''}>${esc(x)}</button>`};
+return`<div class="lk"><svg aria-hidden="true"></svg><div>${q.l.map((x,j)=>nd('L',j,x[0])).join('')}</div><div>${q.rt.map(j=>nd('R',j,q.l[j][1])).join('')}</div></div>`}
+if(q.k==='ox')return'<div class="ox">'+['O','X'].map((o,j)=>`<label class="c">${radio(i,j)}<span class="b">${o}</span></label>`).join('')+'</div>';
+return(q.pre||'')+`<div class="${q.c?'box':''}">`+q.o.map((o,j)=>`<label class="c">${radio(i,j)}<span class="b">${j+1}</span><span>${q.c?`<code>${esc(o)}</code>`:esc(o)}</span></label>`).join('')+'</div>'};
+let last=-1;
+$('qs').innerHTML=Q.map((q,i)=>{const h=q.p!==last?`<div class="part"><h2>${P[q.p]}</h2><span>${full(q.p)}점</span></div>`:'';last=q.p;return h+`<fieldset class="q" id="n${i+1}"><legend>${i+1}. ${esc(q.t)} <small>${K[q.k]}, ${pt(q)}점</small></legend><div>${H[q.k]?`<p class="hint">${H[q.k]}</p>`:''}<div class="wg" data-i="${i}"></div><div class="ex" hidden></div></div></fieldset>`}).join('');
+const qs=$('qs'),wg=i=>qs.querySelector(`.wg[data-i="${i}"]`);
+const lines=(i,tmp)=>{const b=wg(i).querySelector('.lk');if(!b)return;const r=b.getBoundingClientRect(),at=(sd,j)=>{const n=b.querySelector(`.${sd}[data-j="${j}"]`).getBoundingClientRect();return[(sd==='L'?n.right:n.left)-r.left,n.top+n.height/2-r.top]};
+let h=Object.entries(A[i]).map(([l,x])=>{const[a,c]=at('L',l),[e,f]=at('R',x),k=shown[i]?(+l===x?'g':'r'):'';return`<line class="${k}" x1="${a}" y1="${c}" x2="${e}" y2="${f}"/><circle class="${k}" cx="${a}" cy="${c}" r="5"/><circle class="${k}" cx="${e}" cy="${f}" r="5"/>`}).join('');
+if(tmp){const[a,c]=at(tmp.s,tmp.j);h+=`<line class="tmp" x1="${a}" y1="${c}" x2="${tmp.x-r.left}" y2="${tmp.y-r.top}"/>`}b.querySelector('svg').innerHTML=h};
+const render=i=>{const w=wg(i),f=document.activeElement;let k='';if(w.contains(f)){const D=f.dataset;k=D.t!==undefined?`[data-t="${D.t}"]`:D.z!==undefined?`[data-z="${D.z}"]`:D.s?`.${D.s}[data-j="${D.j}"]`:`input[value="${f.value}"]`}
+w.innerHTML=widget(Q[i],i);if(k)w.querySelector(k)?.focus({preventScroll:true});lines(i)};
+const save=()=>{try{sessionStorage.setItem('info-all-gh1',JSON.stringify({A,first,pay,sent:sent==='ok'?'ok':'',sid:$('sid').value,snm:$('snm').value}))}catch(e){}};
+const dots=()=>{[...$('dots').children].forEach((e,i)=>{e.className=graded?(ok(Q[i],i)?'o':'x'):done(Q[i],i)?'f':''});$('cnt').textContent=Q.filter(done).length+' / '+N};
+const changed=i=>{warned=false;$('msg').textContent='';render(i);dots();save()};
+const clearSel=()=>{if(sel){const o=sel.i;sel=null;render(o)}};
+const place=(i,t,z)=>{const s=A[i],old=s[t];sel=null;if(z===-1)delete s[t];else{if(Q[i].k!=='bucket')for(const o of Object.keys(s))if(s[o]===z&&+o!==t){if(old===undefined)delete s[o];else s[o]=old}s[t]=z}changed(i)};
+const join=(i,l,r)=>{const s=A[i];sel=null;if(s[l]===r)delete s[l];else{for(const o of Object.keys(s))if(s[o]===r)delete s[o];s[l]=r}changed(i)};
+qs.addEventListener('click',e=>{if(noClick){noClick=false;return}const w=e.target.closest('.wg');if(!w)return;const i=+w.dataset.i;if(locked[i])return;
+const n=e.target.closest('.nd');if(n){const side=n.dataset.s,j=+n.dataset.j;if(sel&&sel.i===i&&sel.side&&sel.side!==side){join(i,side==='L'?j:sel.j,side==='L'?sel.j:j);return}const same=sel&&sel.i===i&&sel.side===side&&sel.j===j;clearSel();if(!same)sel={i,side,j};render(i);return}
+const z=e.target.closest('[data-z]'),t=e.target.closest('.tk');
+if(sel&&sel.i===i&&sel.t!==undefined&&z&&!(t&&+z.dataset.z===-1)&&!(t&&+t.dataset.t===sel.t)){place(i,sel.t,+z.dataset.z);return}
+if(t){const v=+t.dataset.t,same=sel&&sel.i===i&&sel.t===v;clearSel();if(!same)sel={i,t:v};render(i)}});
+qs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-z]')){e.preventDefault();e.target.click()}if(e.key==='Escape')clearSel()});
+qs.addEventListener('change',e=>{const w=e.target.closest('.wg');if(w&&e.target.type==='radio'){const i=+w.dataset.i;A[i]={v:+e.target.value};changed(i)}});
+qs.addEventListener('pointerdown',e=>{noClick=false;const el=e.target.closest('.tk,.nd');if(!el||e.button||el.disabled)return;d={el,i:+el.closest('.wg').dataset.i,x:e.clientX,y:e.clientY,id:e.pointerId,on:false};if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId)});
+const hover=z=>{document.querySelectorAll('.over').forEach(o=>o.classList.remove('over'));z?.classList.add('over')};
+const target=(x,y)=>{const u=document.elementFromPoint(x,y),w=u?.closest('.wg');return w&&+w.dataset.i===d.i?u.closest(d.el.matches('.nd')?'.nd':'[data-z]'):null};
+addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;
+if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.on=true;
+if(sel){const o=sel.i;sel=null;if(o!==d.i)render(o);else wg(o).querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
+if(d.el.matches('.tk')){const r=d.el.getBoundingClientRect();d.g=d.el.cloneNode(true);d.g.className+=' ghost';d.g.style.width=r.width+1+'px';d.dx=d.x-r.left;d.dy=d.y-r.top;document.body.append(d.g);d.el.style.opacity=.3}}
+if(d.g)d.g.style.transform=`translate(${e.clientX-d.dx}px,${e.clientY-d.dy}px)`;else lines(d.i,{s:d.el.dataset.s,j:d.el.dataset.j,x:e.clientX,y:e.clientY});
+hover(target(e.clientX,e.clientY));if(e.clientY>innerHeight-50)scrollBy(0,12);else if(e.clientY<110)scrollBy(0,-12)});
+const finish=(e,drop)=>{if(!d||e.pointerId!==d.id)return;const z=d.on&&drop?target(e.clientX,e.clientY):null,c=d;d=null;hover(null);c.g?.remove();if(!c.on)return;noClick=true;setTimeout(()=>{noClick=false},60);
+if(c.el.matches('.tk')){if(z)place(c.i,+c.el.dataset.t,+z.dataset.z);else render(c.i)}
+else if(z&&z.dataset.s!==c.el.dataset.s){const L=c.el.dataset.s==='L'?c.el:z,R=L===z?c.el:z;join(c.i,+L.dataset.j,+R.dataset.j)}else render(c.i)};
+addEventListener('pointerup',e=>finish(e,true));addEventListener('pointercancel',e=>finish(e,false));
+const ro=new ResizeObserver(()=>Q.forEach((q,i)=>q.k==='link'&&lines(i)));ro.observe(qs);
+const key=q=>q.k==='link'?q.l.map(x=>esc(`${x[0]} → ${x[1]}`)).join('<br>'):q.k==='bucket'?q.z.map((z,m)=>`${z}: ${q.tk.filter((_,t)=>q.a[t]===m).map(esc).join(', ')}`).join('<br>'):drag(q)?q.a.map((t,m)=>`${m+1}) ${esc(q.tk[t])}`).join('<br>'):q.k==='ox'?'OX'[q.a]:q.bar?q.o[q.a]:q.a+1+'번';
+$('dots').innerHTML=Q.map((q,i)=>`<a href="#n${i+1}" aria-label="${i+1}번">${i+1}</a>`).join('');
+$('dots').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();$(a.hash.slice(1)).scrollIntoView()}};
+$('sid').oninput=$('snm').oninput=save;
+const mine=(q,i)=>{const s=A[i];if(!Object.keys(s).length)return'없음';
+if(q.k==='link')return q.l.map((x,j)=>x[0]+'→'+(s[j]===undefined?'없음':q.l[s[j]][1])).join(', ');
+if(q.k==='bucket')return q.z.map((z,m)=>z+': '+q.tk.filter((_,x)=>s[x]===m).join(', ')).join(' | ');
+if(drag(q))return q.a.map((_,m)=>(m+1)+') '+(q.tk.find((_,x)=>s[x]===m)??'없음')).join(' ');
+return q.k==='ox'?'OX'[s.v]:(s.v+1)+'번'};
+const plain=q=>q.k==='link'?q.l.map(x=>x.join('→')).join(', '):q.k==='bucket'?q.z.map((z,m)=>z+': '+q.tk.filter((_,x)=>q.a[x]===m).join(', ')).join(' | '):drag(q)?q.a.map((x,m)=>(m+1)+') '+q.tk[x]).join(' '):q.k==='ox'?'OX'[q.a]:(q.a+1)+'번';
+const subUI=()=>{const e=$('sub');if(!e)return;e.innerHTML=sent==='ok'?`<b style="color:var(--ok)">첫 점수 ${pay.got}점을 제출했습니다.</b>`:sent==='busy'?'점수를 제출하는 중입니다.':`<b style="color:var(--rose)">제출하지 못했습니다.</b> ${esc(err)} <button type="button" id="resend">다시 보내기</button>`;if($('resend'))$('resend').onclick=sendScore};
+const sendScore=async()=>{if(sent==='ok'||sent==='busy'){subUI();return}
+if(!window.Collector){sent='err';err='전송 모듈을 불러오지 못했습니다. 이 화면을 선생님께 보여 주세요.';subUI();return}
+if(!pay)pay={quiz:QUIZ,sid:$('sid').value.trim(),name:$('snm').value.trim(),got:total(),total:100,attempt:Collector.attempt(QUIZ),stages:P.map((p,j)=>`${p} ${part(j)}/${full(j)}`).join(', '),wrong:Q.map((q,i)=>ok(q,i)?'':`[${P[q.p]}] ${i+1}. ${q.t} (내 답 ${mine(q,i)} / 정답 ${plain(q)})`).filter(Boolean).join('\n')};
+const p=pay;sent='busy';subUI();save();let s='ok',m='';
+try{await Collector.send(p)}catch(e){s='err';m=e.name==='AbortError'||e instanceof TypeError?'인터넷 연결을 확인하고 다시 보내세요.':e.message}
+if(pay!==p)return;sent=s;err=m;subUI();save()};
+$('f').onsubmit=e=>{e.preventDefault();if(graded)return;const miss=Q.map((q,i)=>done(q,i)?0:i+1).filter(Boolean);
+if(miss.length&&!warned){warned=true;$('msg').textContent=`아직 다 풀지 않은 문항: ${miss.join(', ')}번. 그대로 채점하려면 한 번 더 누르세요.`;return}
+sel=null;graded=true;$('msg').textContent='';const t=total();if(first===null)first=t;
+Q.forEach((q,i)=>{locked[i]=shown[i]=true;render(i);const x=$('n'+(i+1)).querySelector('.ex'),y=ok(q,i),g=got(q,i);x.hidden=false;x.innerHTML=`<b class="${y?'o':'x'}">${y?'정답':g?`부분 정답 (${g}/${pt(q)}점)`:'오답'}</b><br>${y?'':`<b>정답</b><br>${key(q)}<br>`}${esc(q.ex)}`});
+const wr=wrong();$('res').innerHTML=`<div id="sc">${t}점</div><p id="sub"></p><p>${first!==t?`첫 점수 ${first}점. `:''}${wr.length?`다시 볼 문항: ${wr.join(', ')}번`:'모두 맞혔습니다.'}</p>`+P.map((p,j)=>`<div class="pr"><span>${p}</span><div><i style="width:${part(j)/full(j)*100}%"></i></div><span>${part(j)} / ${full(j)}점</span></div>`).join('');
+$('res').hidden=$('copy').hidden=false;$('retry').hidden=!wr.length;$('go').hidden=true;dots();save();$('res').scrollIntoView({block:'center'});$('res').focus({preventScroll:true});sendScore()};
+const unlock=()=>{graded=warned=false;sel=null;$('res').hidden=$('copy').hidden=$('retry').hidden=$('out').hidden=true;$('go').hidden=false;$('msg').textContent='';document.querySelectorAll('.ex').forEach(x=>x.hidden=true);Q.forEach((q,i)=>{shown[i]=false;render(i)});dots();save()};
+$('retry').onclick=()=>{const wr=wrong();Q.forEach((q,i)=>{locked[i]=ok(q,i);if(locked[i])return;const s=A[i];for(const k of Object.keys(s)){const g=q.k==='link'?s[k]===+k:q.k==='bucket'?q.a[k]===s[k]:drag(q)?q.a[s[k]]===+k:false;if(!g)delete s[k]}});unlock();$('n'+wr[0]).scrollIntoView()};
+$('reset').onclick=()=>{if(!sure){sure=true;$('msg').textContent='모든 답이 지워집니다. 지우려면 ‘처음부터’를 한 번 더 누르세요.';setTimeout(()=>{sure=false},5000);return}
+sure=false;A=Q.map(()=>({}));locked=Q.map(()=>false);first=pay=null;sent='';$('sid').value=$('snm').value='';unlock();scrollTo(0,0);save()};
+$('copy').onclick=async()=>{const s=`[정보 1~5단원 형성평가] ${$('sid').value} ${$('snm').value}\n점수: ${total()}점 (첫 점수 ${first}점)\n`+P.map((p,j)=>`${p}: ${part(j)}점`).join(' / ')+`\n틀린 문항: ${wrong().join(', ')||'없음'}`;
+try{await navigator.clipboard.writeText(s);$('msg').textContent='복사했습니다. 클래스룸에 붙여 넣으세요.'}catch(e){$('out').hidden=false;$('out').value=s;$('out').select();$('msg').textContent='아래 내용을 직접 복사하세요.'}};
+try{const v=JSON.parse(sessionStorage.getItem('info-all-gh1')||'null');if(v&&Array.isArray(v.A)&&v.A.length===N){A=v.A;first=v.first??null;pay=v.pay||null;sent=v.sent||'';$('sid').value=v.sid||'';$('snm').value=v.snm||''}}catch(e){}
+Q.forEach((q,i)=>render(i));dots();
+}
+</script></body></html>
