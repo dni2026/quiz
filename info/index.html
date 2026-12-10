@@ -22,7 +22,8 @@ button.main{background:var(--rose);color:var(--onrose)}[hidden]{display:none!imp
 </style></head><body>
 <style>
 header{background:var(--tint);padding:32px 0 24px;border-bottom:2px solid var(--rose)}header p{max-width:60ch}
-.id{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.id label{font-weight:500;flex:1 1 160px}.id input{width:100%;display:block}
+.id{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:flex-end}.id label{font-weight:500;flex:1 1 160px}.id input{width:100%;display:block}.id button{flex:none}.id input:user-invalid{border-color:var(--rose);border-width:2px}
+#who{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:16px 0 0;font-weight:700;font-size:18px}#who span{font-weight:500;font-size:15px;color:var(--soft)}#who em{font-style:normal;background:var(--rose);color:var(--onrose);border-radius:14px;padding:2px 12px;font-size:15px}
 #bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
 #bar .w{display:flex;align-items:center;gap:12px}#dots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;flex:1}
 #dots a{height:32px;border:1.5px solid var(--rose);border-radius:16px;display:grid;place-items:center;font-size:13px;color:var(--rose);text-decoration:none}
@@ -31,9 +32,10 @@ header{background:var(--tint);padding:32px 0 24px;border-bottom:2px solid var(--
 @media(max-width:600px){#bar .w{gap:8px}#dots{gap:2px}#cnt{font-size:13px}}
 </style>
 <header><div class="w"><h1>정보 1~5단원 형성평가</h1>
-<p>고등학교 정보. 1~5단원의 핵심 용어와 개념을 확인합니다. 30문항 100점이며 여러 개를 맞히는 문항에는 부분 점수가 있습니다. 블록은 끌어다 놓거나, 블록과 놓을 곳을 차례로 눌러도 됩니다.</p><p><b>처음 채점한 점수가 선생님께 자동으로 제출됩니다.</b></p>
-<div class="id"><label>학번<input type="text" id="sid" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4,6}" title="숫자 4~6자리"></label><label>이름<input type="text" id="snm" autocomplete="off" required maxlength="20"></label></div></div></header>
-<nav id="bar" aria-label="문항 바로가기"><div class="w"><div id="dots"></div><span id="cnt">0 / 30</span></div></nav>
+<p>고등학교 정보. 1~5단원의 핵심 용어와 개념을 확인합니다. 30문항 100점이며 여러 개를 맞히는 문항에는 부분 점수가 있습니다. 블록은 끌어다 놓거나, 블록과 놓을 곳을 차례로 눌러도 됩니다.</p><p><b>학번과 이름을 입력해야 문제가 열립니다.</b> 모든 문항을 풀어야 채점할 수 있고, 채점할 때마다 점수가 선생님께 제출됩니다.</p>
+<form id="start" class="id" autocomplete="off"><label>학번<input type="text" id="sid" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4,6}" title="학번을 숫자 4~6자리로 입력하세요" placeholder="20410"></label><label>이름<input type="text" id="snm" autocomplete="off" required minlength="2" maxlength="20" title="이름을 두 글자 이상 입력하세요" placeholder="홍길동"></label><button class="main" type="submit" id="begin">평가 시작</button></form>
+<p id="who" hidden></p></div></header>
+<nav id="bar" aria-label="문항 바로가기" hidden><div class="w"><div id="dots"></div><span id="cnt">0 / 30</span></div></nav>
 <style>
 .part{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--rose);color:var(--rose)}.part span{white-space:nowrap}
 .q{border:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line)}.q legend{float:left;width:100%;font-weight:700;font-size:17px;margin-bottom:12px;padding:0}.q legend+*{clear:both}
@@ -63,8 +65,8 @@ textarea{width:100%;min-height:130px;margin-top:12px}#end{padding:28px 0 64px}.b
 #res{background:var(--tint);border:2px solid var(--rose);border-radius:8px;padding:22px;margin-bottom:20px}#sc{font-size:56px;line-height:1.1;font-weight:700}.pr{display:grid;grid-template-columns:10.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0}.pr div{height:14px;background:var(--bg);border:1px solid var(--line)}.pr div i{display:block;height:100%;background:var(--rose)}.pr span:last-child{text-align:right;white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.lk{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.nd{padding:8px;font-size:15px}.nd.code{font-size:13px!important}.bk{padding:6px}.bk .tk{padding:8px}}
 </style>
-<main class="w"><form id="f" autocomplete="off"><div id="qs"></div>
-<div id="end"><section id="res" hidden tabindex="-1" aria-live="polite"></section><p id="msg" role="status"></p><div class="btns"><button class="main" id="go" type="submit">채점하기</button><button type="button" id="retry" hidden>틀린 문제 다시 풀기</button><button type="button" id="copy" hidden>결과 복사</button><button type="button" id="reset">처음부터</button></div><textarea id="out" hidden readonly aria-label="결과 내용"></textarea></div></form></main>
+<main class="w" id="paper" hidden><form id="f" autocomplete="off"><div id="qs"></div>
+<div id="end"><section id="res" hidden tabindex="-1" aria-live="polite"></section><p id="msg" role="status"></p><div class="btns"><button class="main" id="go" type="submit">채점하기</button><button type="button" id="retry" hidden>다시 풀기</button><button type="button" id="copy" hidden>결과 복사</button><button type="button" id="reset">처음부터</button></div><textarea id="out" hidden readonly aria-label="결과 내용"></textarea></div></form></main>
 <script src="../assets/collector.js"></script>
 <script>
 {
@@ -106,7 +108,7 @@ const Q=[
 {p:4,k:'bucket',t:'보안 위협과 보호 방법으로 나누시오.',z:['보안 위협','보호 방법'],tk:['방화벽','랜섬웨어','이중 인증','피싱','정기 백업','디도스(DDoS)'],a:[1,0,1,0,1,0],ex:'랜섬웨어는 파일을 암호화해 돈을 요구하고, 피싱은 속여서 정보를 빼내며, 디도스는 서비스를 마비시킵니다.'},
 {p:4,k:'mc',t:'디지털 사회의 변화와 진로에 대한 생각으로 가장 알맞은 것은?',o:['인공지능이 모든 직업을 대신하므로 진로 준비는 필요 없다.','새 직업이 생기고 일하는 방식도 바뀌므로 필요한 역량을 계속 키운다.','컴퓨터 관련 직업만 디지털 기술의 영향을 받는다.','한번 정한 진로 계획은 바꾸지 않아야 한다.','기술이 발전해도 일하는 방식은 그대로이다.'],a:1,ex:'디지털 기술은 거의 모든 분야의 일하는 방식을 바꿉니다. 변화를 살피며 진로를 설계해야 합니다.'}];
 const N=Q.length,pt=q=>q.w||3;
-let A=Q.map(()=>({})),graded=false,locked=Q.map(()=>false),shown=Q.map(()=>false),first=null,warned=false,sel=null,d=null,noClick=false,sure=false,pay=null,sent='',err='';
+let A=Q.map(()=>({})),graded=false,locked=Q.map(()=>false),shown=Q.map(()=>false),first=null,warned=false,sel=null,d=null,noClick=false,sure=false,pay=null,sent='',err='',started=false,tries=0,hist=[],restoring=false;
 const drag=q=>q.tk!==undefined;
 const marks=(q,i)=>{const s=A[i];if(q.k==='link')return q.l.map((_,j)=>s[j]===j);if(q.k==='bucket')return q.a.map((z,j)=>s[j]===z);if(drag(q))return q.a.map((t,z)=>s[t]===z);return[s.v===q.a]};
 const ok=(q,i)=>marks(q,i).every(Boolean),got=(q,i)=>{const m=marks(q,i);return Math.floor(pt(q)*m.filter(Boolean).length/m.length+1e-9)};
@@ -135,7 +137,10 @@ let h=Object.entries(A[i]).map(([l,x])=>{const[a,c]=at('L',l),[e,f]=at('R',x),k=
 if(tmp){const[a,c]=at(tmp.s,tmp.j);h+=`<line class="tmp" x1="${a}" y1="${c}" x2="${tmp.x-r.left}" y2="${tmp.y-r.top}"/>`}b.querySelector('svg').innerHTML=h};
 const render=i=>{const w=wg(i),f=document.activeElement;let k='';if(w.contains(f)){const D=f.dataset;k=D.t!==undefined?`[data-t="${D.t}"]`:D.z!==undefined?`[data-z="${D.z}"]`:D.s?`.${D.s}[data-j="${D.j}"]`:`input[value="${f.value}"]`}
 w.innerHTML=widget(Q[i],i);if(k)w.querySelector(k)?.focus({preventScroll:true});lines(i)};
-const save=()=>{try{sessionStorage.setItem('info-all-gh1',JSON.stringify({A,first,pay,sent:sent==='ok'?'ok':'',sid:$('sid').value,snm:$('snm').value}))}catch(e){}};
+const save=()=>{try{sessionStorage.setItem('info-all-gh2',JSON.stringify({A,first,pay,sent:sent==='ok'?'ok':'',sid:$('sid').value,snm:$('snm').value,started,tries,hist,graded}))}catch(e){}};
+const tryKey=()=>'info-try-'+QUIZ+'-'+$('sid').value.trim();
+const who=()=>{$('who').innerHTML=`${esc($('sid').value)} ${esc($('snm').value)}<span>학번·이름을 바꾸려면 맨 아래 ‘처음부터’를 누르세요.</span>`};
+const show=()=>{$('start').hidden=started;$('who').hidden=$('bar').hidden=$('paper').hidden=!started;if(started)who()};
 const dots=()=>{[...$('dots').children].forEach((e,i)=>{e.className=graded?(ok(Q[i],i)?'o':'x'):done(Q[i],i)?'f':''});$('cnt').textContent=Q.filter(done).length+' / '+N};
 const changed=i=>{warned=false;$('msg').textContent='';render(i);dots();save()};
 const clearSel=()=>{if(sel){const o=sel.i;sel=null;render(o)}};
@@ -165,33 +170,34 @@ const ro=new ResizeObserver(()=>Q.forEach((q,i)=>q.k==='link'&&lines(i)));ro.obs
 const key=q=>q.k==='link'?q.l.map(x=>esc(`${x[0]} → ${x[1]}`)).join('<br>'):q.k==='bucket'?q.z.map((z,m)=>`${z}: ${q.tk.filter((_,t)=>q.a[t]===m).map(esc).join(', ')}`).join('<br>'):drag(q)?q.a.map((t,m)=>`${m+1}) ${esc(q.tk[t])}`).join('<br>'):q.k==='ox'?'OX'[q.a]:q.bar?q.o[q.a]:q.a+1+'번';
 $('dots').innerHTML=Q.map((q,i)=>`<a href="#n${i+1}" aria-label="${i+1}번">${i+1}</a>`).join('');
 $('dots').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();$(a.hash.slice(1)).scrollIntoView()}};
-$('sid').oninput=$('snm').oninput=save;
+$('start').onsubmit=e=>{e.preventDefault();const f=$('start');$('sid').value=$('sid').value.trim();$('snm').value=$('snm').value.trim();if(!f.checkValidity()){f.reportValidity();return}
+let n=0;try{n=+localStorage.getItem(tryKey())||0}catch(x){}tries=n+1;started=true;show();save();$('n1').scrollIntoView()};
 const mine=(q,i)=>{const s=A[i];if(!Object.keys(s).length)return'없음';
 if(q.k==='link')return q.l.map((x,j)=>x[0]+'→'+(s[j]===undefined?'없음':q.l[s[j]][1])).join(', ');
 if(q.k==='bucket')return q.z.map((z,m)=>z+': '+q.tk.filter((_,x)=>s[x]===m).join(', ')).join(' | ');
 if(drag(q))return q.a.map((_,m)=>(m+1)+') '+(q.tk.find((_,x)=>s[x]===m)??'없음')).join(' ');
 return q.k==='ox'?'OX'[s.v]:(s.v+1)+'번'};
 const plain=q=>q.k==='link'?q.l.map(x=>x.join('→')).join(', '):q.k==='bucket'?q.z.map((z,m)=>z+': '+q.tk.filter((_,x)=>q.a[x]===m).join(', ')).join(' | '):drag(q)?q.a.map((x,m)=>(m+1)+') '+q.tk[x]).join(' '):q.k==='ox'?'OX'[q.a]:(q.a+1)+'번';
-const subUI=()=>{const e=$('sub');if(!e)return;e.innerHTML=sent==='ok'?`<b style="color:var(--ok)">첫 점수 ${pay.got}점을 제출했습니다.</b>`:sent==='busy'?'점수를 제출하는 중입니다.':`<b style="color:var(--rose)">제출하지 못했습니다.</b> ${esc(err)} <button type="button" id="resend">다시 보내기</button>`;if($('resend'))$('resend').onclick=sendScore};
+const subUI=()=>{const e=$('sub');if(!e)return;e.innerHTML=sent==='ok'?`<b style="color:var(--ok)">점수 ${pay.got}점을 제출했습니다.</b>`:sent==='busy'?'점수를 제출하는 중입니다.':`<b style="color:var(--rose)">제출하지 못했습니다.</b> ${esc(err)} <button type="button" id="resend">다시 보내기</button>`;if($('resend'))$('resend').onclick=sendScore};
 const sendScore=async()=>{if(sent==='ok'||sent==='busy'){subUI();return}
 if(!window.Collector){sent='err';err='전송 모듈을 불러오지 못했습니다. 이 화면을 선생님께 보여 주세요.';subUI();return}
-if(!pay)pay={quiz:QUIZ,sid:$('sid').value.trim(),name:$('snm').value.trim(),got:total(),total:100,attempt:Collector.attempt(QUIZ),stages:P.map((p,j)=>`${p} ${part(j)}/${full(j)}`).join(', '),wrong:Q.map((q,i)=>ok(q,i)?'':`[${P[q.p]}] ${i+1}. ${q.t} (내 답 ${mine(q,i)} / 정답 ${plain(q)})`).filter(Boolean).join('\n')};
+if(!pay)pay={quiz:QUIZ,sid:$('sid').value.trim(),name:$('snm').value.trim(),got:total(),total:100,attempt:tries,stages:P.map((p,j)=>`${p} ${part(j)}/${full(j)}`).join(', '),wrong:Q.map((q,i)=>ok(q,i)?'':`[${P[q.p]}] ${i+1}. ${q.t} (내 답 ${mine(q,i)} / 정답 ${plain(q)})`).filter(Boolean).join('\n')};
 const p=pay;sent='busy';subUI();save();let s='ok',m='';
 try{await Collector.send(p)}catch(e){s='err';m=e.name==='AbortError'||e instanceof TypeError?'인터넷 연결을 확인하고 다시 보내세요.':e.message}
 if(pay!==p)return;sent=s;err=m;subUI();save()};
-$('f').onsubmit=e=>{e.preventDefault();if(graded)return;const miss=Q.map((q,i)=>done(q,i)?0:i+1).filter(Boolean);
-if(miss.length&&!warned){warned=true;$('msg').textContent=`아직 다 풀지 않은 문항: ${miss.join(', ')}번. 그대로 채점하려면 한 번 더 누르세요.`;return}
-sel=null;graded=true;$('msg').textContent='';const t=total();if(first===null)first=t;
+$('f').onsubmit=e=>{e.preventDefault();if(graded||!started)return;const miss=Q.map((q,i)=>done(q,i)?0:i+1).filter(Boolean);
+if(miss.length){$('msg').textContent=`아직 풀지 않은 문항이 있습니다: ${miss.join(', ')}번. 모든 문항을 풀어야 채점할 수 있습니다.`;$('n'+miss[0]).scrollIntoView();return}
+sel=null;graded=true;$('msg').textContent='';const t=total();if(first===null)first=t;if(!restoring){hist.push({n:tries,t});try{localStorage.setItem(tryKey(),tries)}catch(x){}}who();
 Q.forEach((q,i)=>{locked[i]=shown[i]=true;render(i);const x=$('n'+(i+1)).querySelector('.ex'),y=ok(q,i),g=got(q,i);x.hidden=false;x.innerHTML=`<b class="${y?'o':'x'}">${y?'정답':g?`부분 정답 (${g}/${pt(q)}점)`:'오답'}</b><br>${y?'':`<b>정답</b><br>${key(q)}<br>`}${esc(q.ex)}`});
-const wr=wrong();$('res').innerHTML=`<div id="sc">${t}점</div><p id="sub"></p><p>${first!==t?`첫 점수 ${first}점. `:''}${wr.length?`다시 볼 문항: ${wr.join(', ')}번`:'모두 맞혔습니다.'}</p>`+P.map((p,j)=>`<div class="pr"><span>${p}</span><div><i style="width:${part(j)/full(j)*100}%"></i></div><span>${part(j)} / ${full(j)}점</span></div>`).join('');
-$('res').hidden=$('copy').hidden=false;$('retry').hidden=!wr.length;$('go').hidden=true;dots();save();$('res').scrollIntoView({block:'center'});$('res').focus({preventScroll:true});sendScore()};
+const wr=wrong();$('res').innerHTML=`<div id="sc">${t}점</div><p id="sub"></p><p>${wr.length?`다시 볼 문항: ${wr.join(', ')}번`:'모두 맞혔습니다.'}</p>`+P.map((p,j)=>`<div class="pr"><span>${p}</span><div><i style="width:${part(j)/full(j)*100}%"></i></div><span>${part(j)} / ${full(j)}점</span></div>`).join('');
+$('res').hidden=$('copy').hidden=false;$('retry').hidden=!wr.length;$('go').hidden=true;dots();save();if(!restoring){$('res').scrollIntoView({block:'center'});$('res').focus({preventScroll:true})}sendScore()};
 const unlock=()=>{graded=warned=false;sel=null;$('res').hidden=$('copy').hidden=$('retry').hidden=$('out').hidden=true;$('go').hidden=false;$('msg').textContent='';document.querySelectorAll('.ex').forEach(x=>x.hidden=true);Q.forEach((q,i)=>{shown[i]=false;render(i)});dots();save()};
-$('retry').onclick=()=>{const wr=wrong();Q.forEach((q,i)=>{locked[i]=ok(q,i);if(locked[i])return;const s=A[i];for(const k of Object.keys(s)){const g=q.k==='link'?s[k]===+k:q.k==='bucket'?q.a[k]===s[k]:drag(q)?q.a[s[k]]===+k:false;if(!g)delete s[k]}});unlock();$('n'+wr[0]).scrollIntoView()};
-$('reset').onclick=()=>{if(!sure){sure=true;$('msg').textContent='모든 답이 지워집니다. 지우려면 ‘처음부터’를 한 번 더 누르세요.';setTimeout(()=>{sure=false},5000);return}
-sure=false;A=Q.map(()=>({}));locked=Q.map(()=>false);first=pay=null;sent='';$('sid').value=$('snm').value='';unlock();scrollTo(0,0);save()};
-$('copy').onclick=async()=>{const s=`[정보 1~5단원 형성평가] ${$('sid').value} ${$('snm').value}\n점수: ${total()}점 (첫 점수 ${first}점)\n`+P.map((p,j)=>`${p}: ${part(j)}점`).join(' / ')+`\n틀린 문항: ${wrong().join(', ')||'없음'}`;
+$('retry').onclick=()=>{if(sent==='busy')return;A=Q.map(()=>({}));locked=Q.map(()=>false);pay=null;sent='';tries++;unlock();who();$('n1').scrollIntoView()};
+$('reset').onclick=()=>{if(!sure){sure=true;$('msg').textContent='모든 답과 학번·이름이 지워지고 시작 화면으로 돌아갑니다. 계속하려면 ‘처음부터’를 한 번 더 누르세요.';setTimeout(()=>{sure=false},5000);return}
+sure=false;A=Q.map(()=>({}));locked=Q.map(()=>false);first=pay=null;sent='';hist=[];tries=0;started=false;$('sid').value=$('snm').value='';unlock();show();scrollTo(0,0);save()};
+$('copy').onclick=async()=>{const s=`[정보 1~5단원 형성평가] ${$('sid').value} ${$('snm').value}\n점수: ${total()}점\n`+P.map((p,j)=>`${p}: ${part(j)}점`).join(' / ')+`\n틀린 문항: ${wrong().join(', ')||'없음'}`;
 try{await navigator.clipboard.writeText(s);$('msg').textContent='복사했습니다. 클래스룸에 붙여 넣으세요.'}catch(e){$('out').hidden=false;$('out').value=s;$('out').select();$('msg').textContent='아래 내용을 직접 복사하세요.'}};
-try{const v=JSON.parse(sessionStorage.getItem('info-all-gh1')||'null');if(v&&Array.isArray(v.A)&&v.A.length===N){A=v.A;first=v.first??null;pay=v.pay||null;sent=v.sent||'';$('sid').value=v.sid||'';$('snm').value=v.snm||''}}catch(e){}
-Q.forEach((q,i)=>render(i));dots();
+try{const v=JSON.parse(sessionStorage.getItem('info-all-gh2')||'null');if(v&&Array.isArray(v.A)&&v.A.length===N){A=v.A;first=v.first??null;pay=v.pay||null;sent=v.sent||'';$('sid').value=v.sid||'';$('snm').value=v.snm||'';started=!!v.started;tries=v.tries||0;hist=Array.isArray(v.hist)?v.hist:[]}}catch(e){}
+show();Q.forEach((q,i)=>render(i));dots();try{const v=JSON.parse(sessionStorage.getItem('info-all-gh2')||'null');if(started&&v&&v.graded){restoring=true;$('f').requestSubmit();restoring=false}}catch(e){restoring=false}
 }
 </script></body></html>
